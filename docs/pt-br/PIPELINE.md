@@ -38,7 +38,7 @@ dotnet build _tools\cacheoracle\cacheoracle.csproj -c Release
 | `prod\<snapshot>` | manifesto plaintext da snapshot (10.434 arquivos, 8 grupos) | `Size` = tam. do payload **cifrado**; `Checksum` = SHA-256(base64) do payload cifrado |
 | blob `<bucket>\<SHA256HEX>` | ZIP deflate com as entradas cifradas | endereçado por conteúdo: o nome original = sha256 do conteúdo. Mantemos o nome e só atualizamos `Size`/`Checksum` no manifesto (Strategy S) |
 | `cache-manifest.json` | índice snapshot→blob (10 entradas), **criptografado** (asset container) | re-criptar com o original como template: `cacheoracle.exe enc <plain> <template> <out>` |
-| `Id` (int64) no manifesto | opaco (não é hash do Path — testado fnv/murmur/crc/md5/sha) | nunca recalcular; só manter |
+| `Id` (int64) no manifesto | FNV-1a 64 do nome em minúsculas, sem a última extensão (conferido nas 10.434 entradas) | ao editar, manter; só um arquivo novo precisa do cálculo |
 | CMS payload | `AES-128-CBC(IV=0×16)` sobre `gzip` | cifra via oráculo: `cmsoracle.exe enc <plain> <template_cifrado> <out>` (template = payload atual); fallback Python `cms_crypto.py` |
 
 ## O ciclo
@@ -51,11 +51,25 @@ python _tools\plan_lint.py --plan patches\<kit>\plan.json
 python _tools\cache_edit.py --dry-run --plan patches\<kit>\plan.json
 # 3. aplicar + verificar (JOGO FECHADO)
 python _tools\cache_edit.py --plan patches\<kit>\plan.json --verify
-# 4. atualizar inventário/estado e commitar (ledger + _data + docs/inventario)
+# 4. export do servidor: depois de um apply com --verify que grava no cache,
+#    o export do servidor FCO e refeito quando o plano toca um arquivo do
+#    contrato; reinicie o servidor do FCO com o jogo fechado
+# 5. atualizar inventário/estado e commitar (ledger + _data + docs/inventario)
 python _tools\inventory.py
-# 5. reverter se precisar
+# 6. reverter se precisar (o rollback também refaz o export do servidor)
 python _tools\rollback_cache.py
 ```
+
+O passo do servidor, no cache vivo, só roda depois de um apply com `--verify`
+OK que gravou no cache e gerou ledger: se algum alvo do plano é um dos arquivos
+do contrato lidos pelo servidor, o export é refeito e a saída lembra de
+reiniciar o servidor do FCO com o jogo fechado; um apply verificado que já está
+no estado desejado (sem escrita nem ledger) não roda o passo. Num apply em
+cópia (`--cache-dir`) com `--verify` OK, o gancho roda e imprime `inalterado`
+quando o plano não toca o contrato. O rollback refaz o export sempre.
+`--no-server-export` pula o passo com um aviso. Em cópia o export vai para uma
+pasta ao lado da cópia, nunca para a pasta padrão. Falha no export não desfaz o
+apply nem o rollback.
 
 O plano é uma lista de alvos; o exemplo comentado é
 `_tools\cache_edit_plan_example.json` (quatro alvos num kit: dois `json` em

@@ -38,6 +38,7 @@ referência a partir dela no laboratório privado).
 | `cars.acceptlist` | ✓ | `"showroom"` (682 cars) or a list of car ids / ou lista de ids |
 | `cars.class`, `cars.division` | | default `"Any"`, `"Open"` |
 | `snapshots` | | default `"all"` |
+| season specs: `premios`, `desafios` | | optional reward fields on each series of a season spec, read only by the lab's server export (the season generator ignores them); format and v2 grammar in the season specs README / só nas specs de temporada: campos opcionais de prêmio por série, lidos só pelo export do servidor do lab (o gerador de temporada ignora); formato e gramática v2 no README das specs de temporada |
 
 ## Checks / Checagens
 
@@ -91,6 +92,7 @@ bytes as before.
 | `ops[]` `set_cup` | | `{"op": "set_cup", "id": <cup>, "set": {<field>: <scalar>}}`: sets existing top-level fields of a cup (e.g. `IntroVideoPath`); a field the cup lacks, an empty `set` or a non-scalar value is refused |
 | `ops[]` `set_series` | | `{"op": "set_series", "id": <series >= 20000>, "set": {<field>: <value>}}`: sets existing top-level fields of one of our series already in the cache; a vanilla id, a missing field or an empty `set` is refused |
 | `aifield` | | optional list of 1–12 definitions (`specs/aifield/<name>.json`): each one is built with `build_aifield.py --cache-plan` and merged into the same plan, so one kit frees a document and rewrites it as a pool; without it the plan is byte-identical to before |
+| `aifield_new` | | same list, for documents the game does not have yet: `logical` must be a new `AIField_<n>_Gen.xml`; the file enters the cache with `op: "add"` and the series points at it with `override.AIFileName` |
 
 Refusals: more than 5 series or more than 5 events in one series,
 `event_id` together with `events`, a top-level `track`/`donor_event` or a
@@ -137,6 +139,7 @@ separados; o `--spec` continua gerando os mesmos bytes.
 | `group.description` | | opcional, texto não vazio para o `Description` da ladder nova (chave nova `desc|ladder|<id>`); só com grupo `{name, donor, cup}` |
 | `ops[]` `describe_cup` | | `{"op": "describe_cup", "id": <cup>, "text": "..."}`: o `Description` da cup recebe chave nova (`desc|cup|<id>`) e o texto vai para o `.str` pt-BR |
 | `aifield` | | lista opcional de 1–12 definições (`specs/aifield/<nome>.json`): cada uma é gerada com o `build_aifield.py --cache-plan` e juntada no mesmo plano, então um kit libera um documento e o reescreve como pool; sem ela o plano fica byte-idêntico ao de antes |
+| `aifield_new` | | mesma lista, para documentos que o jogo ainda não tem: `logical` é um `AIField_<n>_Gen.xml` novo; o arquivo entra no cache com `op: "add"` e a série aponta para ele em `override.AIFileName` |
 
 Recusa: mais de 5 séries ou mais de 5 eventos numa série, `event_id` junto
 com `events`, `track`/`donor_event` de nível de série ou `override.donor`

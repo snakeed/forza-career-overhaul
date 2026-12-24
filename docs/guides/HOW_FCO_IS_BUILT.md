@@ -117,9 +117,10 @@ The FCO AI standard combines three layers (**verified/observed** D76–D78, D86,
      and switches across every event, only raising the PI window floor event by
      event (a difficulty ramp). FCO uses **one AI document per grid** (or one
      per ramp step), never one per event (**verified**).
-   - **Document pool:** brand-new `AIField` files with invented ids are rejected
-     (game goes offline, **observed** D36). Every custom grid reuses an unused
-     existing document or a vanilla document freed by repointing byte-identical
+   - **Document pool:** a brand-new `AIField` file works when its `Id` is computed
+     from the file name (**verified** with one race on the local FCO server,
+     D150, D151); an invented `Id` puts the game offline (**observed** D36).
+     Grids made before that reuse an unused existing document or a vanilla document freed by repointing byte-identical
      copies (~302 identical copies exist across cups, freeable in stages,
      **verified** D67).
 
@@ -175,8 +176,9 @@ The FCO AI standard combines three layers (**verified/observed** D76–D78, D86,
 2. **Server owns economy & rewards:** credits, prizes, Car Points (CP), and
    Challenge Hub completions are server-side (**verified/observed** D56–D58,
    D69, D75, [ECONOMY_MAP](../reference/ECONOMY_MAP.md)).
-3. **No brand-new `AIField` files:** reuse unused or repointed vanilla
-   documents only (**observed** D36, **verified** D67).
+3. **New `AIField` files need the right `Id`:** computed from the file name
+   (D150, D151). The official service is not tested yet;
+   reusing a vanilla document is the proven fallback (**verified** D67).
 4. **No Steam/update persistence for install files:** install-side assets
    (posters, `.bk2` videos, `hash.manifest`, `aistatics.zip`) are reset by
    Steam *verify files* or game updates; CmsCache kits must be regenerated after

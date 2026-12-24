@@ -6,6 +6,8 @@ not published here: you generate your own kits from your copy of the game.
 
 ## Unreleased
 
+- **FCO server status updated to 24 December 2026** (README and overview diagram): what the unreleased local server keeps and pays today, and what comes next. No server code, program or setup instructions are published. Documentation only.
+
 - **FCO server status in the README:** a new section with an overview diagram says what the unreleased local server does on the maintainer's machine, what it stores (profile and tunes, tested offline only) and what it does not keep yet. No server code, program or setup instructions are published. Documentation only.
 
 - **Position on a server of our own changed:** a local FCO server for the offline single-player career is now part of the project, in development and not released. No server code, program or setup instructions are published. This replaces the "not possible and not supported" statement of the earlier entry on car points (finding D75). README, MOD_TOOLKIT and PROGRESS (both languages), CAREER_MOD, HOW_FCO_IS_BUILT, ECONOMY_MAP and the layers diagram updated. Documentation only.

@@ -491,8 +491,10 @@ def load_round_spec(path):
                 if not isinstance(e[k], str) or not e[k].strip():
                     raise FmError("%s: '%s' must be a non-empty string"
                                   % (tag, k))
-    aif = spec.get("aifield")
-    if aif is not None:
+    for key in ("aifield", "aifield_new"):
+        aif = spec.get(key)
+        if aif is None:
+            continue
         if not isinstance(aif, list) or not aif:
             raise FmError("round spec: 'aifield' must be a non-empty list of "
                           "definitions (specs/aifield/<name>.json)")
@@ -994,6 +996,16 @@ def load_aifield_defs(paths, owned):
     return out
 
 
+def new_aifield_defs(spec, prod_files):
+    """`aifield_new`: definitions of documents the game does not have yet."""
+    defs = load_aifield_defs(spec.get("aifield_new", []), [])
+    for _path, d in defs:
+        if d["logical"] in prod_files:
+            raise FmError("round spec.aifield_new: %s already exists (use "
+                          "'aifield')" % d["logical"])
+    return defs
+
+
 def merge_aifield(spec, cache, kit, plan):
     """build_aifield --cache-plan for each round def, merged into the plan.
 
@@ -1003,9 +1015,13 @@ def merge_aifield(spec, cache, kit, plan):
     different bytes under the same name is refused)."""
     import build_aifield as BA          # lazy: public export has no cache route
     import merge_cache_plans as MCP     # lab tool (not in the public allowlist)
-    defs = load_aifield_defs(spec["aifield"],
-                             [t["logical"] for t in kit.targets])
+    owned = [t["logical"] for t in kit.targets]
+    defs = load_aifield_defs(spec.get("aifield", []), owned)
     adds = []
+    for path, d in load_aifield_defs(spec.get("aifield_new", []), owned):
+        out = os.path.join(WORK, "aifield_" + kit.name + "_" + d["name"])
+        print("  [aifield_new] %s -> %s" % (path, d["logical"]))
+        adds.append(BA.build_new(d, out, cache))
     for path, d in defs:
         out = os.path.join(WORK, "aifield_" + kit.name + "_" + d["name"])
         print("  [aifield] %s -> %s" % (path, d["logical"]))
@@ -1370,6 +1386,8 @@ def run_round(spec, args):
     for snap in snaps:
         print("[%s]" % snap)
         prod_files = set(cache.files(snap))
+        prod_files |= {d["logical"]
+                       for _p, d in new_aifield_defs(spec, prod_files)}
         bcs, style = loaded[snap]
         xml = crypto.decrypt(cache.payload(snap, carsxml.LOGICAL)).decode("utf-8")
         ovr, ostyle = json_load_exact(
@@ -1415,9 +1433,8 @@ def run_round(spec, args):
         "de %s. Aplicar com o jogo FECHADO: dry-run, depois --verify."
         % (spec["kit"], spec["title"], meta["spec"]), meta)
     n_targets = len(kit.targets)
-    if spec.get("aifield"):
+    if spec.get("aifield") or spec.get("aifield_new"):
         print("")
-        print("[aifield] %d definition(s)" % len(spec["aifield"]))
         n_targets = merge_aifield(spec, cache, kit, plan)
     posters = write_poster_manifest(spec, args.round, kit.dir)
     if posters:

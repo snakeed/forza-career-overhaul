@@ -219,8 +219,10 @@ roster per document; any number of events can share a document.
    that no reachable series uses: not cited by any override (`AIFileName`) and not
    cited by any session generator (`AIFieldFile`) in the live cache, and present in
    **both** cache snapshots (if using the legacy install route). A **brand-new file name
-   does not work**: the game went offline when an event pointed at one, because the
-   entry is unknown to the server. Re-read the usage after every new server
+   also works** when the entry's `Id` is computed from the name (D150, D151): use
+   `aifield_new` in the round spec. One race was run to the end on the local FCO
+   server, not on the official service; with an invented `Id` the game went offline
+   (D36). For an existing document, re-read the usage after every new server
    snapshot, since a revived event could start using the document.
 3. **Describe it** (`specs/aifield/<name>.json`, mode `pool`, one car): a window
    whose floor is at or just below the car's lowest tune (so the label matches the

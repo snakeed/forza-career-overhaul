@@ -1,0 +1,46 @@
+{
+  "name": "new_porsche_a",
+  "description": "First AIField document that does not exist in the game (24/12/2026): same content as porsche_a (4 Porsche class A models, 23 slots, PI 650..700), delivered with op \"add\" under a new name, with the Id computed from the name. Target: event 65898763 (series 21550).",
+  "logical": "AIField_65898763_Gen.xml",
+  "template": "AIField_116830000_Gen.xml",
+  "mode": "pool",
+  "roster": [
+    263,
+    3123,
+    2529,
+    2741
+  ],
+  "window": [
+    650,
+    700,
+    10
+  ],
+  "slots": 23,
+  "frames": [
+    [
+      0,
+      -10,
+      10
+    ],
+    [
+      50,
+      -10,
+      10
+    ],
+    [
+      100,
+      -10,
+      10
+    ]
+  ],
+  "difficulty": "Expert",
+  "rubber_banding": false,
+  "behavior": {
+    "FeaturedRace": {
+      "SlowDown": false,
+      "CatchUp": false,
+      "Proximity": false,
+      "PosDifficultySpread": false
+    }
+  }
+}

@@ -9,6 +9,7 @@ Checagem estatica (lint_plan, so o plano):
   * targets nao vazio; op em json/json_raw/bytes; logical presente;
   * group = GUID de 32 hex; snapshots = lista (e, com cache_dir, existente
     em <cache>/prod - nenhuma casando = erro, algumas = aviso);
+  * op "add" (arquivo novo): so AIField_<n>_Gen.xml, com group obrigatorio;
   * bytes.file existe e nao e vazio; json.path nao vazio;
   * sem alvos duplicados (logical, snapshot, path/op);
   * Strategy S: logical nao pode ser cache-manifest.json nem prod\\<snap>,
@@ -32,6 +33,9 @@ Uso:
   python _tools\\plan_lint.py --plan patches\\mc58\\plan.json
   python _tools\\plan_lint.py --plan plano.json --cache-dir _work\\cachetest
 
+  * check_added: numa snapshot com arquivo novo, tudo o que ja existia fica
+    igual em Path/Id e o Id de cada arquivo segue content_id (nome).
+
 Codigos de saida: 0 ok, 1 erro, 3 ok com avisos.
 """
 
@@ -44,7 +48,9 @@ import re
 import sys
 from collections import OrderedDict
 
-OPS = ("json", "json_raw", "bytes")
+OPS = ("json", "json_raw", "bytes", "add")
+# op "add" (new file in a cached ContentGroup): AI grid documents only
+ADD_RE = re.compile(r"^AIField_[0-9]{1,10}_Gen\.xml$")
 BCS = "BuildersCupScheduleDataV4.json"
 # campeonato 1 (Featured Multiplayer) e FTUE (22) - fora do escopo do mod
 MP_LOGICALS = {"RacersCupMetaDataV4.json"}
@@ -140,7 +146,14 @@ def lint_plan(plan_path, cache_dir=None):
                 errors.append("%s.content deve ser string" % tag)
             if logical == BCS:
                 warnings.append("%s: json_raw substitui o BCS inteiro" % tag)
-        elif op == "bytes":
+        elif op in ("bytes", "add"):
+            if op == "add":
+                if not ADD_RE.match(logical):
+                    errors.append("%s: op add so aceita AIField_<n>_Gen.xml"
+                                  % tag)
+                if group is None:
+                    errors.append("%s.group ausente (obrigatorio em op add)"
+                                  % tag)
             f = t.get("file")
             if not f or not isinstance(f, str):
                 errors.append("%s.file ausente" % tag)
@@ -264,6 +277,32 @@ def check_strategy_s(man_before, man_after, writes):
             if a.get("Checksum") != b64sha(data):
                 errors.append("Checksum de %s nao bate com os bytes a gravar"
                               % a.get("Path"))
+    return errors
+
+
+def content_id(logical):
+    """Id of a snapshot entry: FNV-1a 64 of the lower-case name without its
+    last extension (holds for all 10434 entries of 20260923t185113xwyk)."""
+    h = 0xCBF29CE484222325
+    for b in logical.lower().rsplit(".", 1)[0].encode("utf-8"):
+        h = ((h ^ b) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return h
+
+
+def check_added(files_before, files_after, added, label=""):
+    """files_*: Files[] of a snapshot; added: names created by op add."""
+    errors = []
+    old = [(f["Path"], f["Id"]) for f in files_before]
+    new = [(f["Path"], f["Id"]) for f in files_after]
+    if new[:len(old)] != old or \
+            sorted(p for p, _i in new[len(old):]) != sorted(added):
+        errors.append("%s: Files mudou alem dos arquivos novos" % label)
+    if len({i for _p, i in new}) != len(new):
+        errors.append("%s: Id repetido" % label)
+    wrong = [p for p, i in new if i != content_id(p)]
+    if wrong:
+        errors.append("%s: Id fora da regra do nome em %d entradas (ex.: %s)"
+                      % (label, len(wrong), wrong[0]))
     return errors
 
 

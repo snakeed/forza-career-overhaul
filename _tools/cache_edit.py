@@ -39,6 +39,10 @@ Operacoes do plano ("targets"[i]):
   op="bytes"     substitui o PAYLOAD CIFRADO pelos bytes do arquivo "file"
                  (caminho absoluto, ou relativo ao diretorio do plano).
                  Util para patches binarios de tamanho fixo (.str UTF-16LE).
+  op="add"       cria um arquivo logico NOVO (so AIField_<n>_Gen.xml) a partir
+                 do payload cifrado "file", no ContentGroup "group"
+                 (obrigatorio). O Id sai do nome (plan_lint.content_id).
+                 Se o nome ja existe com outro conteudo, recusa.
 
 Campos opcionais por target:
   "group"      GUID do ContentGroup (omitido: procura o grupo que contem o
@@ -115,7 +119,7 @@ DRYRUN_MAX_AGE_MIN = 30
 DRYRUN_MAX_AGE_CAP = 240
 
 BOM = b"\xef\xbb\xbf"
-OPS = ("json", "json_raw", "bytes")
+OPS = ("json", "json_raw", "bytes", "add")
 
 # cache de linhas de relatorio; preenchido em runtime
 LOG = None
@@ -362,6 +366,14 @@ def rebuild_blob(orig_bytes, replacements):
             ni.extra = zi.extra
             ni.comment = zi.comment
             zout.writestr(ni, data)
+        known = set(zin.namelist())
+        last = zin.infolist()[-1]
+        for name in sorted(set(replacements) - known):      # op "add"
+            ni = zipfile.ZipInfo(name, date_time=last.date_time)
+            ni.compress_type = last.compress_type
+            ni.external_attr = last.external_attr
+            ni.create_system = last.create_system
+            zout.writestr(ni, replacements[name])
     return out.getvalue()
 
 
@@ -405,7 +417,7 @@ def load_plan(path):
             if not isinstance(t.get("content"), str):
                 raise SystemExit(
                     "plano invalido: targets[%d].content deve ser string" % idx)
-        else:  # bytes
+        else:  # bytes / add
             f = t.get("file")
             if not f:
                 raise SystemExit("plano invalido: targets[%d].file ausente" % idx)
@@ -506,6 +518,22 @@ def apply_plain_op(target, plain, label):
     elif plain.endswith(b"\n"):
         new += b"\n"
     return new, True, {"op": op, "before": current, "after": value}
+
+
+def add_to_snapshot(prod, logical, gid, payload):
+    """Registers a new file in a snapshot manifest (Files + ContentGroup)."""
+    entry = OrderedDict([("Id", plan_lint.content_id(logical)),
+                         ("Path", logical), ("Size", len(payload)),
+                         ("Checksum", b64sha(payload))])
+    if list(prod["Files"][0]) != list(entry):
+        raise RuntimeError("formato inesperado das entradas da snapshot")
+    prod["Files"].append(entry)
+    names = next(g["FileNames"] for g in prod["ContentGroups"]
+                 if g["GroupName"] == gid)
+    in_order = names == sorted(names)
+    names.append(logical)
+    if in_order:
+        names.sort()
 
 
 # --------------------------------------------------------------------------- #
@@ -644,6 +672,17 @@ def verify_cache(cache_dir, oracles, expected_plain=None, log_prefix="  "):
 # --------------------------------------------------------------------------- #
 # travas: processo do jogo e marcador de dry-run
 # --------------------------------------------------------------------------- #
+def load_server_export():
+    """Load export_server.py (lab-only) lazily. In the public repo the file is
+    not published: return None so apply keeps working and skips the server
+    step."""
+    try:
+        import export_server
+        return export_server
+    except ImportError:
+        return None
+
+
 def is_live_cache(cache_dir):
     return os.path.normcase(os.path.abspath(cache_dir)) == \
         os.path.normcase(os.path.abspath(DEFAULT_CACHE))
@@ -671,7 +710,7 @@ def dryrun_key(plan_path, targets, cache_dir, man_path):
     h = hashlib.sha256()
     h.update(read_bytes(plan_path))
     for t in targets:
-        if t["op"] == "bytes":
+        if t["op"] in ("bytes", "add"):
             h.update(t["_file"].encode("utf-8"))
             h.update(read_bytes(t["_file"]))
     h.update(os.path.normcase(cache_dir).encode("utf-8"))
@@ -784,6 +823,10 @@ def build_parser():
                    help="mantem o diretorio de trabalho temporario")
     p.add_argument("--report", default=None,
                    help="grava o log da execucao em um arquivo texto")
+    p.add_argument("--no-server-export", dest="server_export",
+                   action="store_false", default=True,
+                   help="nao refaz o export do servidor FCO depois do apply "
+                        "com --verify")
     return p
 
 
@@ -888,6 +931,7 @@ def main(argv=None):
         orig_payload = dict()        # (blob_path, entry) -> payload original
         expected_plain = OrderedDict()  # (blob_path, entry) -> plaintext esperado
         applied = []                 # relatorio
+        added = {s: [] for s in snapshots}      # op "add": nomes por snapshot
 
         def current_payload(blob_path, name):
             key = (blob_path, name)
@@ -931,6 +975,35 @@ def main(argv=None):
                     continue
 
                 score, blob_paths = groups[gid]
+                if target["op"] == "add":
+                    payload_new = read_bytes(target["_file"])
+                    plain_new = oracles.cms_dec(payload_new)
+                    have = prod_files.get(logical)
+                    if have is not None:
+                        if have["Checksum"] != b64sha(payload_new) or \
+                                group_for_logical(prod, logical) != gid:
+                            raise RuntimeError("%s: ja existe com outro conteudo "
+                                               "(op add so cria)" % tag)
+                        log("  [=] %s ja existe com este conteudo" % tag)
+                        applied.append({"snap": snap, "logical": logical,
+                                        "group": gid, "status": "unchanged"})
+                        continue
+                    add_to_snapshot(prod, logical, gid, payload_new)
+                    added[snap].append(logical)
+                    for blob_path in blob_paths:
+                        pending[(blob_path, logical)] = payload_new
+                        expected_plain[(blob_path, logical)] = plain_new
+                        applied.append({
+                            "snap": snap, "logical": logical, "group": gid,
+                            "blob": blob_path, "status": "changed",
+                            "payload_before": 0,
+                            "payload_after": len(payload_new),
+                            "plain_before": 0, "plain_after": len(plain_new),
+                            "info": {"op": "add"}})
+                        log("  [novo] %s -> blob %s (%d B)"
+                            % (logical, os.path.basename(blob_path)[:12],
+                               len(payload_new)))
+                    continue
                 for blob_path in blob_paths:
                     meta = blob_index[blob_path]
                     if logical not in meta["entries_data"]:
@@ -1031,6 +1104,8 @@ def main(argv=None):
             new_bytes = rebuild_blob(meta["bytes"], repl)
             entry_deltas = OrderedDict()
             for name, payload in repl.items():
+                if name not in old_entries:             # op "add"
+                    continue
                 old_payload = orig_payload.get((blob_path, name),
                                                old_entries[name])
                 entry_deltas[name] = (old_payload, payload)
@@ -1067,7 +1142,13 @@ def main(argv=None):
         prod_writes = OrderedDict()    # snap -> bytes
         for snap in snapshots:
             st = snap_state[snap]
-            if not prod_updates[snap]:
+            if added[snap]:
+                deep_errors.extend(plan_lint.check_added(
+                    json.loads(st["raw"].decode("utf-8-sig"))["Files"],
+                    st["prod"]["Files"], added[snap], "prod/" + snap))
+                log("prod/%s: %d arquivo(s) novo(s): %s"
+                    % (snap, len(added[snap]), ", ".join(added[snap])))
+            if not prod_updates[snap] and not added[snap]:
                 continue
             new_raw = dump_json(st["prod"], st["fmt"])
             if new_raw == st["raw"]:
@@ -1211,6 +1292,26 @@ def main(argv=None):
             log("avisos (%d):" % len(warnings))
             for w in warnings:
                 log("  - " + w)
+
+        # ---------------- export do servidor FCO --------------------------- #
+        if not args.dry_run and verify_ok is True and (
+                not is_live_cache(cache_dir) or blob_writes or prod_writes):
+            log("")
+            server_export = load_server_export()
+            if server_export is None:
+                if args.server_export:
+                    log("AVISO: export do servidor FCO pulado "
+                        "(export_server.py ausente)")
+                else:
+                    log("AVISO: export do servidor FCO pulado "
+                        "(--no-server-export)")
+            else:
+                server_export.server_export_hook(
+                    cache_dir,
+                    logicals=[t["logical"] for t in targets],
+                    enabled=args.server_export,
+                    commit_ledger=is_live_cache(cache_dir),
+                    emit=log)
 
         if args.report:
             with open(args.report, "w", encoding="utf-8") as fh:

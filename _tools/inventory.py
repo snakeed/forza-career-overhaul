@@ -300,11 +300,14 @@ def build_kits_state(kits, snap, prod, in_cache):
         for t in plan.get("targets", []):
             if t.get("snapshots") and snap not in t["snapshots"]:
                 continue
+            if t.get("op") == "add" and t.get("logical") not in in_cache:
+                rows.append({"logical": t.get("logical"), "status": "not-live"})
+                continue
             if t.get("logical") not in in_cache:
                 rows.append({"logical": t.get("logical"),
                              "status": "install-only"})
                 continue
-            if t.get("op") != "bytes":
+            if t.get("op") not in ("bytes", "add"):
                 rows.append({"logical": t.get("logical"), "status": "n/a"})
                 continue
             f = t["file"]

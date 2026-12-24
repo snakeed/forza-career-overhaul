@@ -239,6 +239,49 @@ def build_cache_plan(d, text, cache):
             "template": template}
 
 
+def build_new(d, out_dir, cache):
+    """A NEW AIField document (cache route only): payload + plan with op "add".
+
+    `d["logical"]` must not exist; the cipher template and the ContentGroup are
+    those of `d["template"]` in the cache. Returns the plan path."""
+    by_car = aifield.ai_files(aifield.manifest_files(cache))
+    snaps = [s for s in cache.snapshots if cache.in_cache(s, d["template"])]
+    check(snaps, "%s is not in the cache" % d["template"])
+    for snap in cache.snapshots:
+        check(d["logical"] not in cache.files(snap),
+              "%s already exists in %s (use the normal route)"
+              % (d["logical"], snap))
+    groups = {cache.group_of(s, d["template"]) for s in snaps}
+    check(len(groups) == 1 and None not in groups,
+          "template group is not unique: %s" % groups)
+    group = groups.pop()
+    template = cache.payload(snaps[-1], d["template"])
+    text = build_text(d, crypto.decrypt(template).decode("utf-8"), by_car)
+    st = aifield.parse(text)
+    names = set(aifield.manifest_files(cache))
+    dangling = [r for r in st["cm"] if r[2] + r[3] not in names]
+    check(not dangling, "%d manifest rows point to a missing AI_ file"
+          % len(dangling))
+    _check_written_meta(d, st)
+    enc = crypto.encrypt(text.encode("utf-8"), template,
+                         os.path.join(WORK, d["name"]), tag="new")
+    check(crypto.decrypt(enc) == text.encode("utf-8"),
+          "payload round-trip diverged")
+    os.makedirs(out_dir, exist_ok=True)
+    name = "NEW." + d["logical"][:-4] + ".enc"
+    with open(os.path.join(out_dir, name), "wb") as fh:
+        fh.write(enc)
+    path = os.path.join(out_dir, CACHE_PLAN)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"targets": [{"logical": d["logical"], "group": group,
+                                "op": "add", "file": name,
+                                "snapshots": snaps}]}, fh, indent=2)
+        fh.write("\n")
+    print("  new document %s: %d models, %d B"
+          % (d["logical"], len(st["elig"]), len(enc)))
+    return path
+
+
 def build(d, out_dir, write=True, cache_plan=False, cache_dir=None):
     cache = Cache(cache_dir)
     by_car = aifield.ai_files(aifield.manifest_files(cache))

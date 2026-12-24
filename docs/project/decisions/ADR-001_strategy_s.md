@@ -40,7 +40,8 @@ and every untouched entry inside the same blob stay byte-identical.
 - The game accepts a blob whose name no longer matches its content: every apply
   from the proof of concept onwards used Strategy S and loaded in-game. See the
   [PIPELINE](../../en/PIPELINE.md) table entry for `blob`.
-- Keeping `Path`/`Id` is safe because `Id` is opaque; only `Size`/`Checksum`
+- Keeping `Path`/`Id` is safe because `Id` depends only on the file name
+  (D150; it was thought opaque when this was decided); only `Size`/`Checksum`
   describe the payload (`Size` = encrypted payload length, `Checksum` = base64
   SHA-256 of the encrypted payload).
 - `cache_verify.py` walks every entry after each apply and reports `Size`,

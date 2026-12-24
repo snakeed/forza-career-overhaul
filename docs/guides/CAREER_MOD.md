@@ -132,10 +132,11 @@ month, so the cup follows the list of the day. Only the Suzuka and Daytona group
   starts and where the game gives the least ([CAREER_AUDIT](../project/CAREER_AUDIT.md)).
 - **The AI is set by its roster document, not by the series.** Which cars you race,
   and how far from your PI, are decided in one XML ([AI_GRIDS](AI_GRIDS.md)).
-- **Some things cannot be changed.** A brand-new CMS file is rejected (the game
-  goes offline), so custom content reuses existing slots: a vanilla AI document with an identical copy can be
-  freed and reused as a pool of ours (D67). Prizes, physics and the account economy stay out of reach and out of
+- **Some things cannot be changed.** Prizes, physics and the account economy stay out of reach and out of
   scope: the server grants prizes and credits against its own challenges.
+- **New AI files are possible, with one rule.** A brand-new AI document is read when its manifest `Id` is computed
+  from its file name (D150, D151; one race run to the end on the local FCO server, not on the official service). An
+  invented `Id` puts the game offline (D36). Reusing a freed vanilla document also works (D67).
 - **Every claim carries a label**: verified, observed or to test. Findings that
   rest on one or two runs say so.
 

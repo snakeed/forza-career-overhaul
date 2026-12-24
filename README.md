@@ -116,9 +116,11 @@ off-limits:
   cache while Forza Motorsport is open fails immediately with `WinError 5`
   (access denied) because the game locks its cache files. The game must always
   be **closed** before applying edits.
-- **No brand-new AI roster files (observed) and no separate qualifying (observed):**
-  custom grids reuse existing unused or repointed vanilla AI slots; career
-  events use timed practice (ordering AI) plus the start-position screen (or
+- **New AI roster files need a computed id (observed):** the
+  file's manifest id must be derived from its name; one race was finished on the local FCO
+  server only, so grids can also reuse unused or repointed vanilla AI slots
+  (D67, D150, D151).
+- **No separate qualifying (observed):** career events use timed practice (ordering AI) plus the start-position screen (or
   generator grid shape) for the player.
 
 ### Current status & installer plan
@@ -144,24 +146,32 @@ played offline. It does not simulate a career yet: it mostly answers from data
 recorded in the maintainer's own sessions, plus the little it now stores.
 
 <p align="center">
-  <img src="assets/fco_server_overview.svg" alt="Where the FCO server fits: the tools in this repository change the career content the game reads, while the unreleased local server answers the offline career, keeps the driver profile, tunes and a local database, and does not yet keep the garage, rewards or credits" width="760">
+  <img src="assets/fco_server_overview.svg" alt="Where the FCO server fits: the tools in this repository change the career content the game reads, while the unreleased local server answers the offline career, keeps the driver profile, tunes, garage, credits and prizes, and does not yet keep car levels, most statistics or rivals" width="760">
 </p>
 
-Status on 29 November 2026, on the maintainer's machine only:
+Status on 24 December 2026, on the maintainer's machine only. "In game" means checked by the maintainer in the game:
 
 | area | status |
 |---|---|
-| start the game, run one race and buy one car fully offline, by replaying one recorded session | verified |
-| start the game to the menu on the current server | verified |
-| local database, fresh profile, reset and local admin page | working; a level changed on the admin page showed in game |
-| keeping the driver profile and in-game tunes between sessions | built, tested offline only |
-| garage and shop purchases | not kept yet; the garage is the next stage |
-| liveries, rewards and gifts | not kept yet |
-| races, car affinity, pilot and rivals | recorded data today; serving them read only is planned |
-| credit ledger | blocked: the source of the race payout is unknown |
+| career offline: menu, races, shop and garage | in game |
+| credits, finished series, unlocks and new cars kept after a restart | in game |
+| prize of our own per series (car or credits), with the game's prize screen | in game |
+| our own challenge in the Challenge Hub | in game |
+| gifts by in-game mail, sent from the local admin page | in game |
+| race payout computed by the server | in game, optional |
+| names of the AI drivers chosen by us | in game |
+| car level and car XP | lost at every login; the next fix |
+| liveries | tested offline only; vinyl groups do not show in the game |
+| other statistics, challenge progress, car affinity | not kept yet |
+| rivals and multiplayer | not available |
 
-Cache kits do not need this server. What the official service decides (such as
-credits and prize cars) is not yet controlled by it either.
+**Next:** keep car level and XP, test a race generator of our own, and then the Entry Cup: the first cup of a career where
+you buy your first car, are paid by finishing position and win cars. It joins the ladder of Forza Motorsport 4 with the
+economy of Gran Turismo 4. Planned, not started.
+
+Cache kits do not need this server. On the official service, credits and prize
+cars stay as described under the limits above: prizes of our own work only on
+the FCO server.
 
 ### Risk & Terms of Use
 
