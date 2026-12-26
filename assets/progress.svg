@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 798" width="100%" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 936" width="100%" role="img" aria-labelledby="t d">
   <title id="t">What already works: the stages of the career mod and their status</title>
-  <desc id="d">Twenty-eight stages of the career mod. Verified in game: own place in the career, spec races, trackday, honest multi-class AI, AI per class or make, own AI pools of a theme and series that serve the game's challenges, series with several events, progression gates, the AI standard (a narrow speed band and a levelled field), series and event fields tried across their range, the car list, points per position, practice clock and lock texts, and own series posters and intro videos. Observed: start type and slot, race weekend, weather and its timing, race clock, tyre wear and pit stop; per-track pit limit, rolling start and hood camera from the game database. In progress: the FCO Intro Series, built from a documented base profile next to the vanilla Builders Cup, a season built on the game's live challenges, and own tracks that pay behind a track id the server already pays. Planned: entry ladder, one-make and period series. To test: fuel and tyre compound; the client's feature flags. Closed: prizes of our own and a real qualifying; series fields that do not act; descriptions, a cup practice limit and a ladder label, which show nothing on screen; changing the career while the game is open, which the game blocks; the career AI and car prices through the game database, and pay on new track ids.</desc>
+  <desc id="d">Thirty-three stages of the career mod. Verified in game: own place in the career, spec races, trackday, honest multi-class AI, AI per class or make, own AI pools of a theme and series that serve the game's challenges, series with several events, progression gates, the AI standard (a narrow speed band and a levelled field), series and event fields tried across their range, the car list, points per position, practice clock and lock texts, and own series posters and intro videos. Observed: start type and slot, race weekend, weather and its timing, race clock, tyre wear and pit stop; per-track pit limit, rolling start and hood camera from the game database. Seen in game on the FCO server only, a local server in development and not released: prizes of our own, a tab and challenges of our own in the Challenge Hub, new AI grid files, a garage, credits, finished series and car and driver XP kept between sessions, gifts by in-game mail and the race payout. In progress: the FCO Intro Series, built from a documented base profile next to the vanilla Builders Cup, a season built on the game's live challenges, and own tracks that pay behind a track id the server already pays. Planned: entry ladder, one-make and period series. To test: fuel and tyre compound; the client's feature flags. Closed: prizes of our own on the official service and a real qualifying; series fields that do not act; descriptions, a cup practice limit and a ladder label, which show nothing on screen; changing the career while the game is open, which the game blocks; the career AI and car prices through the game database, and pay on new track ids.</desc>
   <style>
     .bg{fill:#0B0E14}
     .h{font:700 15px "Segoe UI",Helvetica,Arial,sans-serif;fill:#E6EDF3}
@@ -8,23 +8,23 @@
     .r{font:13px "Segoe UI",Helvetica,Arial,sans-serif;fill:#E6EDF3}
     .p{font:700 11px "Segoe UI",Helvetica,Arial,sans-serif;fill:#0B0E14}
   </style>
-  <rect class="bg" width="620" height="798" rx="6"/>
+  <rect class="bg" width="620" height="936" rx="6"/>
   <text class="h" x="24" y="30">What already works</text>
-  <text class="s" x="24" y="48">12 verified in game, 4 observed, 3 in progress. Planned means not built yet.</text>
+  <text class="s" x="24" y="48">12 verified in game, 4 observed, 5 on the FCO server only, 3 in progress. Planned means not built yet.</text>
 
-  <!-- summary bar: 12 verified in game, 4 observed, 3 in progress, 2 planned, 2 to test, 5 closed = 28 -> 548 px -->
   <g transform="translate(24,60)">
-    <rect x="0" y="0" width="235" height="10" fill="#3FB950"/>
-    <rect x="235" y="0" width="78" height="10" fill="#58A6FF"/>
-    <rect x="313" y="0" width="59" height="10" fill="#D29922"/>
-    <rect x="372" y="0" width="39" height="10" fill="#8B949E"/>
-    <rect x="411" y="0" width="39" height="10" fill="#6E7681"/>
-    <rect x="450" y="0" width="98" height="10" fill="#F85149"/>
+    <rect x="0" y="0" width="208" height="10" fill="#3FB950"/>
+    <rect x="208" y="0" width="69" height="10" fill="#58A6FF"/>
+    <rect x="277" y="0" width="87" height="10" fill="#BC8CFF"/>
+    <rect x="364" y="0" width="52" height="10" fill="#D29922"/>
+    <rect x="416" y="0" width="35" height="10" fill="#8B949E"/>
+    <rect x="451" y="0" width="34" height="10" fill="#6E7681"/>
+    <rect x="485" y="0" width="87" height="10" fill="#F85149"/>
   </g>
 
   <g transform="translate(24,92)">
-    <text class="r" x="0" y="12">Own place in the career: a cup and ladder of our own</text>
-    <rect x="436" y="0" width="136" height="18" rx="9" fill="#3FB950"/><text class="p" x="504" y="13" text-anchor="middle">VERIFIED IN GAME</text>
+    <g transform="translate(0,0)"><text class="r" x="0" y="12">Own place in the career: a cup and ladder of our own</text>
+    <rect x="436" y="0" width="136" height="18" rx="9" fill="#3FB950"/><text class="p" x="504" y="13" text-anchor="middle">VERIFIED IN GAME</text></g>
     <g transform="translate(0,24)"><text class="r" x="0" y="12">Spec races: 23 AI of one model</text>
     <rect x="436" y="0" width="136" height="18" rx="9" fill="#3FB950"/><text class="p" x="504" y="13" text-anchor="middle">VERIFIED IN GAME</text></g>
     <g transform="translate(0,48)"><text class="r" x="0" y="12">Trackday: any circuit, any class</text>
@@ -55,30 +55,41 @@
     <rect x="436" y="0" width="136" height="18" rx="9" fill="#58A6FF"/><text class="p" x="504" y="13" text-anchor="middle">OBSERVED</text></g>
     <g transform="translate(0,360)"><text class="r" x="0" y="12">Per-track pit limit and rolling start, hood camera, from the gamedb</text>
     <rect x="436" y="0" width="136" height="18" rx="9" fill="#58A6FF"/><text class="p" x="504" y="13" text-anchor="middle">OBSERVED</text></g>
-    <g transform="translate(0,384)"><text class="r" x="0" y="12">FCO Intro Series: own cup built from a documented base profile</text>
+    <g transform="translate(0,384)"><text class="r" x="0" y="12">Prizes of our own: a car or credits, with the prize screen</text>
+    <rect x="436" y="0" width="136" height="18" rx="9" fill="#BC8CFF"/><text class="p" x="504" y="13" text-anchor="middle">FCO SERVER ONLY</text></g>
+    <g transform="translate(0,408)"><text class="r" x="0" y="12">A tab and challenges of our own in the Challenge Hub (D152)</text>
+    <rect x="436" y="0" width="136" height="18" rx="9" fill="#BC8CFF"/><text class="p" x="504" y="13" text-anchor="middle">FCO SERVER ONLY</text></g>
+    <g transform="translate(0,432)"><text class="r" x="0" y="12">New AI grid files, not in the game before (D150-D151)</text>
+    <rect x="436" y="0" width="136" height="18" rx="9" fill="#BC8CFF"/><text class="p" x="504" y="13" text-anchor="middle">FCO SERVER ONLY</text></g>
+    <g transform="translate(0,456)"><text class="r" x="0" y="12">Garage, credits, series, car and driver XP kept offline</text>
+    <rect x="436" y="0" width="136" height="18" rx="9" fill="#BC8CFF"/><text class="p" x="504" y="13" text-anchor="middle">FCO SERVER ONLY</text></g>
+    <g transform="translate(0,480)"><text class="r" x="0" y="12">Gifts by in-game mail; race payout by our server</text>
+    <rect x="436" y="0" width="136" height="18" rx="9" fill="#BC8CFF"/><text class="p" x="504" y="13" text-anchor="middle">FCO SERVER ONLY</text></g>
+    <g transform="translate(0,504)"><text class="r" x="0" y="12">FCO Intro Series: own cup built from a documented base profile</text>
     <rect x="436" y="0" width="136" height="18" rx="9" fill="#D29922"/><text class="p" x="504" y="13" text-anchor="middle">IN PROGRESS</text></g>
-    <g transform="translate(0,408)"><text class="r" x="0" y="12">A season built on the game's live challenges</text>
+    <g transform="translate(0,528)"><text class="r" x="0" y="12">A season built on the game's live challenges</text>
     <rect x="436" y="0" width="136" height="18" rx="9" fill="#D29922"/><text class="p" x="504" y="13" text-anchor="middle">IN PROGRESS</text></g>
-    <g transform="translate(0,432)"><text class="r" x="0" y="12">Own tracks that pay, behind a paying track id (D146-D149)</text>
+    <g transform="translate(0,552)"><text class="r" x="0" y="12">Own tracks that pay, behind a paying track id (D146-D149)</text>
     <rect x="436" y="0" width="136" height="18" rx="9" fill="#D29922"/><text class="p" x="504" y="13" text-anchor="middle">IN PROGRESS</text></g>
-    <g transform="translate(0,456)"><text class="r" x="0" y="12">Entry ladder for the E and D classes</text>
+    <g transform="translate(0,576)"><text class="r" x="0" y="12">Entry ladder for the E and D classes</text>
     <rect x="436" y="0" width="136" height="18" rx="9" fill="#8B949E"/><text class="p" x="504" y="13" text-anchor="middle">PLANNED</text></g>
-    <g transform="translate(0,480)"><text class="r" x="0" y="12">One-make and period series (the pool mechanism is proven)</text>
+    <g transform="translate(0,600)"><text class="r" x="0" y="12">One-make and period series (the pool mechanism is proven)</text>
     <rect x="436" y="0" width="136" height="18" rx="9" fill="#8B949E"/><text class="p" x="504" y="13" text-anchor="middle">PLANNED</text></g>
-    <g transform="translate(0,504)"><text class="r" x="0" y="12">Fuel and tyre compound in the career</text>
+    <g transform="translate(0,624)"><text class="r" x="0" y="12">Fuel and tyre compound in the career</text>
     <rect x="436" y="0" width="136" height="18" rx="9" fill="#6E7681"/><text class="p" x="504" y="13" text-anchor="middle">TO TEST</text></g>
-    <g transform="translate(0,528)"><text class="r" x="0" y="12">The client's feature flags</text>
+    <g transform="translate(0,648)"><text class="r" x="0" y="12">The client's feature flags</text>
     <rect x="436" y="0" width="136" height="18" rx="9" fill="#6E7681"/><text class="p" x="504" y="13" text-anchor="middle">TO TEST</text></g>
-    <g transform="translate(0,552)"><text class="r" x="0" y="12">Prizes of our own, a real qualifying</text>
+    <g transform="translate(0,672)"><text class="r" x="0" y="12">Prizes of our own on the official service; a real qualifying</text>
     <rect x="436" y="0" width="136" height="18" rx="9" fill="#F85149"/><text class="p" x="504" y="13" text-anchor="middle">CLOSED</text></g>
-    <g transform="translate(0,576)"><text class="r" x="0" y="12">Series fields that do not act: open class, slots, practice minutes</text>
+    <g transform="translate(0,696)"><text class="r" x="0" y="12">Series fields that do not act: open class, slots, practice minutes</text>
     <rect x="436" y="0" width="136" height="18" rx="9" fill="#F85149"/><text class="p" x="504" y="13" text-anchor="middle">CLOSED</text></g>
-    <g transform="translate(0,600)"><text class="r" x="0" y="12">Descriptions, a cup practice limit and a ladder label show nothing (D91-D92)</text>
+    <g transform="translate(0,720)"><text class="r" x="0" y="12">Descriptions, cup practice limit, ladder label: show nothing (D91-D92)</text>
     <rect x="436" y="0" width="136" height="18" rx="9" fill="#F85149"/><text class="p" x="504" y="13" text-anchor="middle">CLOSED</text></g>
-    <g transform="translate(0,624)"><text class="r" x="0" y="12">Changing the career while the game is open (files locked)</text>
+    <g transform="translate(0,744)"><text class="r" x="0" y="12">Changing the career while the game is open (files locked)</text>
     <rect x="436" y="0" width="136" height="18" rx="9" fill="#F85149"/><text class="p" x="504" y="13" text-anchor="middle">CLOSED</text></g>
-    <g transform="translate(0,648)"><text class="r" x="0" y="12">Career AI and car prices via the gamedb; pay on new track ids</text>
+    <g transform="translate(0,768)"><text class="r" x="0" y="12">Career AI and car prices via the gamedb; pay on new track ids</text>
     <rect x="436" y="0" width="136" height="18" rx="9" fill="#F85149"/><text class="p" x="504" y="13" text-anchor="middle">CLOSED</text></g>
   </g>
-  <text class="s" x="24" y="784">Evidence for each row: docs/project/DISCOVERIES.md. Status updated on 25 Nov 2026.</text>
+  <text class="s" x="24" y="904">FCO server only: seen in game on our local server, in development and not released.</text>
+  <text class="s" x="24" y="922">Evidence for each row: docs/project/DISCOVERIES.md and the README. Status updated on 25 Dec 2026.</text>
 </svg>

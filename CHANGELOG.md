@@ -6,6 +6,8 @@ not published here: you generate your own kits from your copy of the game.
 
 ## Unreleased
 
+- **FCO server status updated to 25 December 2026** (README, overview and progress diagrams): the unreleased local server now keeps car level, car XP and driver XP, pays prizes of our own, shows a tab of our own in the Challenge Hub (finding D152) and has a local career dashboard. The build diagram now names `build_series.py`, the script this repository has. No server code, program or setup instructions are published. Documentation only.
+
 - **FCO server status updated to 24 December 2026** (README and overview diagram): what the unreleased local server keeps and pays today, and what comes next. No server code, program or setup instructions are published. Documentation only.
 
 - **FCO server status in the README:** a new section with an overview diagram says what the unreleased local server does on the maintainer's machine, what it stores (profile and tunes, tested offline only) and what it does not keep yet. No server code, program or setup instructions are published. Documentation only.

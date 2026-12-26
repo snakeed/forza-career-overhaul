@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" width="100%" role="img" aria-labelledby="t d">
   <title id="t">FCO server — where it fits and what it does</title>
-  <desc id="d">On the player's PC, the tools in this repository change the career content the game reads. The FCO server, which is in development, not released and not part of this repository, answers the offline single-player career, mostly from data recorded in the maintainer's own sessions. Six areas are kept or answered by it: the driver profile and XP; the garage with car level, XP, points and tunes; credits; finished series; prizes and gifts; and two local pages, admin and dashboard. Open tests: driver level 1 to 2, XP of a car with a tune installed, and car plus credits from one series. Most statistics, challenge progress and car affinity are not kept yet, and rivals are not available.</desc>
+  <desc id="d">On the player's PC, the tools in this repository change the career content the game reads. The FCO server, which is in development, not released and not part of this repository, answers the offline single-player career, mostly from data recorded in the maintainer's own sessions. Six areas are kept or answered by it: the driver profile and XP; the garage with car level, XP, points and tunes; credits; finished series; prizes and gifts; and two local pages, admin and dashboard. Open tests: driver level 1 to 2, XP of a car with a tune installed, and car plus credits from one series. Most statistics, progress of the game's own challenges and car affinity are not kept yet, and rivals are not available.</desc>
   <style>
     .bg{fill:#0B0E14;stroke:#30363D;stroke-width:1.5}
     .card{fill:#11161F;stroke:#21262D;stroke-width:1}
@@ -97,7 +97,7 @@
   <g transform="translate(24,518)">
     <rect class="card" width="712" height="62" rx="6" style="stroke:#D29922"/>
     <text class="b" x="12" y="22">Not yet</text>
-    <text class="s" x="12" y="45">Not kept: other statistics, challenge progress, car affinity. Not available: rivals and multiplayer.</text>
+    <text class="s" x="12" y="45">Not kept: other statistics, the game's own challenges, car affinity. Not available: rivals and multiplayer.</text>
   </g>
 
   <g transform="translate(24,594)">

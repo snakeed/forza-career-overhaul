@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" width="100%" role="img" aria-labelledby="t d">
   <title id="t">How an FCO series is built — base profile to game</title>
-  <desc id="d">Three-stage workflow for building Forza Career Overhaul (FCO) series from plain data. Stage 1 Inputs: the FCO base profile (series, event, aifield, and aistatics layers, where every field X carries a sibling X_doc comment) combined with a season spec (diff only: tracks, race laps, weather, clock, gates, art, and localized strings) and a vanilla skeleton for JSON/XML shape only. Stage 2 Build: local tools (snapshot_cache.py, build_season.py, build_aifield.py, and optional swatchbin_edit.py or encode_intro.py) produce a reproducible, snapshot-bound kit without shipping game files. Stage 3 Safe Apply: with the game closed, run plan_lint.py, cache_edit.py --dry-run, automatic backup with apply --verify, and cache_verify.py (0 errors) to add the FCO cup alongside the untouched vanilla Builders Cup, with rollback_cache.py to revert.</desc>
+  <desc id="d">Three-stage workflow for building Forza Career Overhaul (FCO) series from plain data. Stage 1 Inputs: the FCO base profile (series, event, aifield, and aistatics layers, where every field X carries a sibling X_doc comment) combined with a season spec (diff only: tracks, race laps, weather, clock, gates, art, and localized strings) and a vanilla skeleton for JSON/XML shape only. Stage 2 Build: local tools (snapshot_cache.py, build_series.py, build_aifield.py, and optional swatchbin_edit.py or encode_intro.py) produce a reproducible, snapshot-bound kit without shipping game files. Stage 3 Safe Apply: with the game closed, run plan_lint.py, cache_edit.py --dry-run, automatic backup with apply --verify, and cache_verify.py (0 errors) to add the FCO cup alongside the untouched vanilla Builders Cup, with rollback_cache.py to revert.</desc>
   <style>
     .bg{fill:#0B0E14;stroke:#30363D;stroke-width:1.5}
     .card{fill:#11161F;stroke:#21262D;stroke-width:1}
@@ -56,7 +56,7 @@
     <text class="p" x="165" y="20" text-anchor="middle">[TOOLS]</text>
     <text class="k" x="12" y="48">snapshot_cache.py</text>
     <text class="s" x="12" y="64">Copy live cache state</text>
-    <text class="k" x="12" y="88">build_season.py</text>
+    <text class="k" x="12" y="88">build_series.py</text>
     <text class="s" x="12" y="104">BCS + XML + strings</text>
     <text class="k" x="12" y="128">build_aifield.py</text>
     <text class="s" x="12" y="144">--cache-plan AI document</text>
@@ -109,5 +109,5 @@
     <text class="wtxt" x="108" y="26">Game CLOSED before any write — live apply fails with WinError 5 (verified). Nothing ships pre-built.</text>
   </g>
 
-  <text class="s" x="24" y="490">Evidence: docs/guides/HOW_FCO_IS_BUILT.md, docs/en/PIPELINE.md. Status: 22 Nov 2026.</text>
+  <text class="s" x="24" y="490">Evidence: docs/guides/HOW_FCO_IS_BUILT.md, docs/en/PIPELINE.md. Status: 25 Dec 2026.</text>
 </svg>

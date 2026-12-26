@@ -78,9 +78,13 @@ Every feature below has been built and played in game; evidence records live in
   quality, car level of detail, track look, rain drops, camera tweaks (credits
   to **Better Photo mode** by **GmSV2**), and a transparent photo-mode
   watermark, aimed at high-end PCs ([INSTALL_VISUAL_MODS](docs/reference/INSTALL_VISUAL_MODS.md)).
+- **On our own local server only (seen in game, not released):** prizes of our own
+  per series, a tab of our own in the Challenge Hub, gifts by in-game mail, and a
+  career whose garage, credits, finished series and XP are still there in the next
+  session (see [FCO server](#fco-server-in-development)).
 
 <p align="center">
-  <img src="assets/progress.svg" alt="Project milestones: verified stages, observed features, planned work, and closed limits" width="620">
+  <img src="assets/progress.svg" alt="Project milestones: verified stages, observed features, what works on the unreleased FCO server only, planned work, and closed limits" width="620">
 </p>
 
 See the full phase-by-phase story in [PROGRESS](docs/en/PROGRESS.md) and the
@@ -116,10 +120,10 @@ off-limits:
   cache while Forza Motorsport is open fails immediately with `WinError 5`
   (access denied) because the game locks its cache files. The game must always
   be **closed** before applying edits.
-- **New AI roster files need a computed id (observed):** the
-  file's manifest id must be derived from its name; one race was finished on the local FCO
-  server only, so grids can also reuse unused or repointed vanilla AI slots
-  (D67, D150, D151).
+- **New AI grid files are not tested on the official service:** a file the game never
+  had works when its manifest id is computed from its name, but that race was run on
+  the local FCO server only. The tested route everywhere is to reuse an unused or
+  repointed vanilla AI slot (D67, D150, D151).
 - **No separate qualifying (observed):** career events use timed practice (ordering AI) plus the start-position screen (or
   generator grid shape) for the player.
 
@@ -142,8 +146,9 @@ off-limits:
 ### FCO server (in development)
 
 The FCO server is the part of the project meant to answer the career when it is
-played offline. It does not simulate a career yet: it mostly answers from data
-recorded in the maintainer's own sessions, plus the little it now stores.
+played offline. It now keeps the career itself: garage, credits, finished series,
+prizes, and car and driver XP. Most of its other answers still come from data
+recorded in the maintainer's own sessions, so it is not a full career simulation.
 
 <p align="center">
   <img src="assets/fco_server_overview.svg" alt="Where the FCO server fits: the tools in this repository change the career content the game reads, while the unreleased local server answers the offline career, keeps driver XP, garage, car level and XP, credits, finished series and prizes, and has local admin and dashboard pages; open tests and what is not kept yet are listed below them" width="760">
@@ -156,7 +161,7 @@ Status on 25 December 2026, on the maintainer's machine only. "In game" means ch
 | career offline: menu, races, shop and garage | in game |
 | credits, finished series, unlocks and new cars kept after a restart | in game |
 | prize of our own per series (car or credits), with the game's prize screen | in game |
-| our own challenge in the Challenge Hub | in game |
+| a tab and challenges of our own in the Challenge Hub, kept as completed after a restart | in game |
 | gifts by in-game mail, sent from the local admin page | in game |
 | race payout computed by the server | in game, optional |
 | names of the AI drivers chosen by us | in game |
@@ -165,7 +170,7 @@ Status on 25 December 2026, on the maintainer's machine only. "In game" means ch
 | car and credits from the same series | the car in game; the credits fix tested offline only |
 | local dashboard page of the career, in Portuguese and English | running on the local server |
 | liveries | tested offline only; vinyl groups do not show in the game |
-| other statistics, challenge progress, car affinity | not kept yet |
+| other statistics, progress of the game's own challenges, car affinity | not kept yet |
 | rivals and multiplayer | not available |
 
 **Next:** finish the open tests above, test a race generator of our own, and then the Entry Cup: the first cup of a career where
