@@ -44,6 +44,7 @@ names, not run). Status: ✅ ready · 🧪 being tested · ⛔ closed.
 | placement bonus when a series ends (trophy plus credits by final position), (in the game data for every series; **not paid** when a new series of ours was won, so far) | 🧪 | hypothesis | open |
 | races in our series count for the live vanilla challenges of the Challenge Hub (a monthly "5 races in a 2020s car" paid 75,000 credits) | ✅ | verified | pick cars and tracks that match the live challenges: laps, track and car count one for one, the progress lives on the server (the screen reads 0% after a restart until the first race), and finishing one pays the real prize (D69); a challenge that names only a track counts by the track alone (D71) |
 | a prize of our own: edit a challenge's condition, prize or per-series objective | ⛔ | observed | the row shows **completed**, but nothing is paid; prizes are granted by the server against its own challenge list |
+| a **tab of our own** in the Challenge Hub, with our challenges | ✅ | verified on the local FCO server; the official service not tested | the tab and the rows are game data; the prizes need the FCO server (D152) |
 
 ### Event
 | lever | status | evidence | tool / guide |

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="100%" role="img" aria-labelledby="t d">
   <title id="t">FCO server — where it fits and what it keeps</title>
-  <desc id="d">On the player's PC, the tools in this repository change the career content the game reads. The FCO server, which is in development, not released and not part of this repository, answers the offline single-player career. It mostly answers from data recorded in the maintainer's own sessions. It keeps the driver profile, tunes, garage, credits, finished series and prizes, and has a local admin page. Car level and car XP are lost at every login, most statistics are not kept, and rivals are blocked.</desc>
+  <desc id="d">On the player's PC, the tools in this repository change the career content the game reads. The FCO server, which is in development, not released and not part of this repository, answers the offline single-player career. It mostly answers from data recorded in the maintainer's own sessions. It keeps the driver profile, tunes, garage, credits, finished series, prizes, car level and XP and driver XP, and has local admin and dashboard pages. Most statistics are not kept, and rivals are blocked.</desc>
   <style>
     .bg{fill:#0B0E14;stroke:#30363D;stroke-width:1.5}
     .card{fill:#11161F;stroke:#21262D;stroke-width:1}
@@ -61,16 +61,16 @@
   <g transform="translate(528,214)">
     <rect class="card" width="208" height="104" rx="6" style="stroke:#3FB950"/>
     <text class="b" x="12" y="22">Local database</text>
-    <text class="s" x="12" y="44">Garage, credits, finished</text>
-    <text class="s" x="12" y="60">series, prizes; admin page</text>
+    <text class="s" x="12" y="44">Garage, credits, series,</text>
+    <text class="s" x="12" y="60">prizes, car and driver XP</text>
     <text class="s" x="12" y="86">Seen in game</text>
   </g>
 
   <g transform="translate(24,336)">
     <rect class="card" width="712" height="100" rx="6" style="stroke:#D29922"/>
     <text class="b" x="12" y="22">Not kept yet</text>
-    <text class="s" x="12" y="44">Next: car level and car XP, which are lost at every login today.</text>
-    <text class="s" x="12" y="64">Later: other statistics, challenge progress and car affinity.</text>
+    <text class="s" x="12" y="44">Next: other statistics, challenge progress and car affinity.</text>
+    <text class="s" x="12" y="64">Open tests: driver level 1 to 2, and XP of a tuned car.</text>
     <text class="s" x="12" y="84">Blocked: rivals (no valid empty answer is known).</text>
   </g>
 
@@ -78,5 +78,5 @@
     <rect class="sum" width="712" height="28" rx="6"/>
     <text class="s" x="12" y="19">No server code, program or setup instructions are published. Nothing to install yet.</text>
   </g>
-  <text class="s" x="736" y="48" text-anchor="end">Status: 24 Dec 2026</text>
+  <text class="s" x="736" y="48" text-anchor="end">Status: 25 Dec 2026</text>
 </svg>

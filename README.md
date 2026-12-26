@@ -146,10 +146,10 @@ played offline. It does not simulate a career yet: it mostly answers from data
 recorded in the maintainer's own sessions, plus the little it now stores.
 
 <p align="center">
-  <img src="assets/fco_server_overview.svg" alt="Where the FCO server fits: the tools in this repository change the career content the game reads, while the unreleased local server answers the offline career, keeps the driver profile, tunes, garage, credits and prizes, and does not yet keep car levels, most statistics or rivals" width="760">
+  <img src="assets/fco_server_overview.svg" alt="Where the FCO server fits: the tools in this repository change the career content the game reads, while the unreleased local server answers the offline career, keeps the driver profile, tunes, garage, credits, prizes, car levels and XP, and does not yet keep most statistics or rivals" width="760">
 </p>
 
-Status on 24 December 2026, on the maintainer's machine only. "In game" means checked by the maintainer in the game:
+Status on 25 December 2026, on the maintainer's machine only. "In game" means checked by the maintainer in the game:
 
 | area | status |
 |---|---|
@@ -160,12 +160,15 @@ Status on 24 December 2026, on the maintainer's machine only. "In game" means ch
 | gifts by in-game mail, sent from the local admin page | in game |
 | race payout computed by the server | in game, optional |
 | names of the AI drivers chosen by us | in game |
-| car level and car XP | lost at every login; the next fix |
+| car level, car XP and driver XP kept after a restart | in game |
+| driver going from level 1 to 2; XP of a car with a tune installed | tested offline only |
+| car and credits from the same series | the car in game; the credits fix tested offline only |
+| local dashboard page of the career, in Portuguese and English | running on the local server |
 | liveries | tested offline only; vinyl groups do not show in the game |
 | other statistics, challenge progress, car affinity | not kept yet |
 | rivals and multiplayer | not available |
 
-**Next:** keep car level and XP, test a race generator of our own, and then the Entry Cup: the first cup of a career where
+**Next:** finish the open tests above, test a race generator of our own, and then the Entry Cup: the first cup of a career where
 you buy your first car, are paid by finishing position and win cars. It joins the ladder of Forza Motorsport 4 with the
 economy of Gran Turismo 4. Planned, not started.
 

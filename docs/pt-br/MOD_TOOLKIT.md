@@ -46,6 +46,7 @@ Rótulos de evidência: **verified** (a mudança foi feita e o efeito visto no j
 | bônus de colocação ao concluir uma série (troféu mais créditos pela posição final), (nos dados do jogo vale para toda série; **não pagou** ao vencer uma série nova nossa, até agora) | 🧪 | hypothesis | em aberto |
 | corridas nas nossas séries contam para os desafios vanilla ativos do Centro de Desafios (um mensal "5 corridas em carro dos anos 2020" pagou 75.000 créditos) | ✅ | verified | escolher carros e pistas que batam com os desafios ativos: voltas, pista e carro contam 1 para 1, o progresso fica no servidor (a tela mostra 0% ao reabrir até a primeira corrida) e concluir paga o prêmio real (D69); um desafio que cita só a pista conta só pela pista (D71) |
 | prêmio próprio: editar a condição, o prêmio ou o objetivo por série de um desafio | ⛔ | observed | a linha mostra **concluído**, mas nada é pago; quem entrega o prêmio é o servidor, pela lista de desafios dele |
+| uma **aba própria** no Centro de Desafios, com os nossos desafios | ✅ | verified no servidor FCO local; serviço oficial não testado | a aba e as linhas são dados do jogo; os prêmios dependem do servidor FCO (D152) |
 
 ### Evento
 | alavanca | status | evidência | ferramenta / guia |
