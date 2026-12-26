@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" width="100%" role="img" aria-labelledby="t d">
-  <title id="t">FCO server — where it fits and what it keeps</title>
-  <desc id="d">On the player's PC, the tools in this repository change the career content the game reads. The FCO server, which is in development, not released and not part of this repository, answers the offline single-player career. It mostly answers from data recorded in the maintainer's own sessions. It keeps the driver profile, tunes, garage, credits, finished series, prizes, car level and XP and driver XP, and has local admin and dashboard pages. Most statistics are not kept, and rivals are blocked.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" width="100%" role="img" aria-labelledby="t d">
+  <title id="t">FCO server — where it fits and what it does</title>
+  <desc id="d">On the player's PC, the tools in this repository change the career content the game reads. The FCO server, which is in development, not released and not part of this repository, answers the offline single-player career, mostly from data recorded in the maintainer's own sessions. Six areas are kept or answered by it: the driver profile and XP; the garage with car level, XP, points and tunes; credits; finished series; prizes and gifts; and two local pages, admin and dashboard. Open tests: driver level 1 to 2, XP of a car with a tune installed, and car plus credits from one series. Most statistics, challenge progress and car affinity are not kept yet, and rivals are not available.</desc>
   <style>
     .bg{fill:#0B0E14;stroke:#30363D;stroke-width:1.5}
     .card{fill:#11161F;stroke:#21262D;stroke-width:1}
@@ -9,17 +9,19 @@
     .s{font:11.5px "Segoe UI",Helvetica,Arial,sans-serif;fill:#9EA7B3}
     .b{font:700 13px "Segoe UI",Helvetica,Arial,sans-serif;fill:#E6EDF3}
     .p{font:700 10px "Segoe UI",Helvetica,Arial,sans-serif;fill:#0B0E14}
+    .ok{font:700 11px "Segoe UI",Helvetica,Arial,sans-serif;fill:#3FB950}
+    .op{font:700 11px "Segoe UI",Helvetica,Arial,sans-serif;fill:#D29922}
     .ln{stroke:#484F58;stroke-width:1.5;fill:none}
   </style>
-  <rect class="bg" x="1" y="1" width="758" height="498" rx="8"/>
-  <text class="h" x="24" y="30">FCO server — where it fits and what it keeps</text>
+  <rect class="bg" x="1" y="1" width="758" height="638" rx="8"/>
+  <text class="h" x="24" y="30">FCO server — where it fits and what it does</text>
   <text class="s" x="24" y="48">Offline single-player only. In development, not released.</text>
 
   <!-- Legend -->
   <g transform="translate(24,60)">
     <rect x="0" y="0" width="146" height="20" rx="10" fill="#58A6FF"/><text class="p" x="73" y="14" text-anchor="middle">IN THIS REPOSITORY</text>
     <rect x="156" y="0" width="146" height="20" rx="10" fill="#3FB950"/><text class="p" x="229" y="14" text-anchor="middle">SERVER (NOT HERE)</text>
-    <rect x="312" y="0" width="146" height="20" rx="10" fill="#D29922"/><text class="p" x="385" y="14" text-anchor="middle">NOT YET / BLOCKED</text>
+    <rect x="312" y="0" width="146" height="20" rx="10" fill="#D29922"/><text class="p" x="385" y="14" text-anchor="middle">TESTING / NOT YET</text>
   </g>
 
   <g transform="translate(24,96)">
@@ -45,36 +47,60 @@
   <path class="ln" d="M632 166 v22 H128 v22 m-4 -4 l4 4 l4 -4 M380 188 v22 m-4 -4 l4 4 l4 -4 M632 188 v22 m-4 -4 l4 4 l4 -4"/>
 
   <g transform="translate(24,214)">
-    <rect class="card" width="208" height="104" rx="6" style="stroke:#3FB950"/>
-    <text class="b" x="12" y="22">Driver profile</text>
-    <text class="s" x="12" y="44">The last saved profile</text>
-    <text class="s" x="12" y="60">comes back next session</text>
-    <text class="s" x="12" y="86">Seen in game</text>
+    <rect class="card" width="208" height="98" rx="6" style="stroke:#3FB950"/>
+    <text class="b" x="12" y="22">Driver</text>
+    <text class="s" x="12" y="43">Profile and XP come back</text>
+    <text class="s" x="12" y="59">in the next session</text>
+    <text class="ok" x="12" y="83">Seen in game</text>
   </g>
   <g transform="translate(276,214)">
-    <rect class="card" width="208" height="104" rx="6" style="stroke:#3FB950"/>
-    <text class="b" x="12" y="22">In-game tunes</text>
-    <text class="s" x="12" y="44">Saved and listed again;</text>
-    <text class="s" x="12" y="60">linked to their car</text>
-    <text class="s" x="12" y="86">Seen in game</text>
+    <rect class="card" width="208" height="98" rx="6" style="stroke:#3FB950"/>
+    <text class="b" x="12" y="22">Garage</text>
+    <text class="s" x="12" y="43">Cars, their level, XP and</text>
+    <text class="s" x="12" y="59">points; tunes on their car</text>
+    <text class="ok" x="12" y="83">Seen in game</text>
   </g>
   <g transform="translate(528,214)">
-    <rect class="card" width="208" height="104" rx="6" style="stroke:#3FB950"/>
-    <text class="b" x="12" y="22">Local database</text>
-    <text class="s" x="12" y="44">Garage, credits, series,</text>
-    <text class="s" x="12" y="60">prizes, car and driver XP</text>
-    <text class="s" x="12" y="86">Seen in game</text>
+    <rect class="card" width="208" height="98" rx="6" style="stroke:#3FB950"/>
+    <text class="b" x="12" y="22">Credits</text>
+    <text class="s" x="12" y="43">Balance, shop purchases</text>
+    <text class="s" x="12" y="59">and race payout (optional)</text>
+    <text class="ok" x="12" y="83">Seen in game</text>
+  </g>
+  <g transform="translate(24,326)">
+    <rect class="card" width="208" height="98" rx="6" style="stroke:#3FB950"/>
+    <text class="b" x="12" y="22">Career</text>
+    <text class="s" x="12" y="43">Finished series, unlocks</text>
+    <text class="s" x="12" y="59">and your best placement</text>
+    <text class="ok" x="12" y="83">Seen in game</text>
+  </g>
+  <g transform="translate(276,326)">
+    <rect class="card" width="208" height="98" rx="6" style="stroke:#3FB950"/>
+    <text class="b" x="12" y="22">Prizes and gifts</text>
+    <text class="s" x="12" y="43">Cars or credits per series,</text>
+    <text class="s" x="12" y="59">our challenges, in-game mail</text>
+    <text class="ok" x="12" y="83">Seen in game</text>
+  </g>
+  <g transform="translate(528,326)">
+    <rect class="card" width="208" height="98" rx="6" style="stroke:#3FB950"/>
+    <text class="b" x="12" y="22">Local pages</text>
+    <text class="s" x="12" y="43">Admin tool and a career</text>
+    <text class="s" x="12" y="59">dashboard (PT and EN)</text>
+    <text class="ok" x="12" y="83">Running on the local server</text>
   </g>
 
-  <g transform="translate(24,336)">
-    <rect class="card" width="712" height="100" rx="6" style="stroke:#D29922"/>
-    <text class="b" x="12" y="22">Not kept yet</text>
-    <text class="s" x="12" y="44">Next: other statistics, challenge progress and car affinity.</text>
-    <text class="s" x="12" y="64">Open tests: driver level 1 to 2, and XP of a tuned car.</text>
-    <text class="s" x="12" y="84">Blocked: rivals (no valid empty answer is known).</text>
+  <g transform="translate(24,442)">
+    <rect class="card" width="712" height="62" rx="6" style="stroke:#D29922"/>
+    <text class="b" x="12" y="22">Open tests <tspan class="op" dx="6">tested offline only</tspan></text>
+    <text class="s" x="12" y="45">Driver level 1 to 2; XP of a car with a tune installed; car and credits from the same series.</text>
+  </g>
+  <g transform="translate(24,518)">
+    <rect class="card" width="712" height="62" rx="6" style="stroke:#D29922"/>
+    <text class="b" x="12" y="22">Not yet</text>
+    <text class="s" x="12" y="45">Not kept: other statistics, challenge progress, car affinity. Not available: rivals and multiplayer.</text>
   </g>
 
-  <g transform="translate(24,450)">
+  <g transform="translate(24,594)">
     <rect class="sum" width="712" height="28" rx="6"/>
     <text class="s" x="12" y="19">No server code, program or setup instructions are published. Nothing to install yet.</text>
   </g>

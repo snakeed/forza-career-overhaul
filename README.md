@@ -146,7 +146,7 @@ played offline. It does not simulate a career yet: it mostly answers from data
 recorded in the maintainer's own sessions, plus the little it now stores.
 
 <p align="center">
-  <img src="assets/fco_server_overview.svg" alt="Where the FCO server fits: the tools in this repository change the career content the game reads, while the unreleased local server answers the offline career, keeps the driver profile, tunes, garage, credits, prizes, car levels and XP, and does not yet keep most statistics or rivals" width="760">
+  <img src="assets/fco_server_overview.svg" alt="Where the FCO server fits: the tools in this repository change the career content the game reads, while the unreleased local server answers the offline career, keeps driver XP, garage, car level and XP, credits, finished series and prizes, and has local admin and dashboard pages; open tests and what is not kept yet are listed below them" width="760">
 </p>
 
 Status on 25 December 2026, on the maintainer's machine only. "In game" means checked by the maintainer in the game:
